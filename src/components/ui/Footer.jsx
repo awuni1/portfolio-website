@@ -1,55 +1,38 @@
 export default function Footer() {
+  // Smooth scroll back to the top (Lenis follows native smooth scrolling).
   function toTop() {
-    window.scrollTo(0, 0)
+    document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
   }
 
   return (
-    <footer className="mt-14 flex items-end justify-between px-5 py-4 sm:flex text-body-4 md:text-body-3">
-      <div className="flex flex-col md:flex-row md:w-[62.5vw] lg:w-[57.5vw] justify-between">
-        <div className="flex space-x-1" >
+    <footer className="mx-5 mt-14 flex items-end justify-between border-t border-accent-300/10 py-6 text-body-4 md:mx-10 md:text-body-3 xl:mx-20 2xl:mx-28">
+      <div className="flex flex-col justify-between gap-1 md:w-[62.5vw] md:flex-row lg:w-[57.5vw]">
+        <div className="flex space-x-1">
           <span>&copy;</span>
-          <span>2023</span>
+          <span>{new Date().getFullYear()}</span>
           <span className="font-extrabold uppercase 2xl:text-body-1">Wuni Abdulai</span>
         </div>
         <div>
-          <span className=" text-body-4 2xl:text-body-1">stay humbly, code boldly.</span>
+          <span className="text-body-4 text-secondary-700 2xl:text-body-1">stay humbly, code boldly.</span>
         </div>
       </div>
-      <button onClick={toTop} className="col-span-2 flex items-center space-x-2 w-fit group 2xl:text-body-1">
-        <span className="font-extrabold uppercase hover:font-black duration-200">BACK TO TOP</span>
-        <span className="group-hover:-translate-y-3 duration-300 ease-in-out">
+      <button
+        onClick={toTop}
+        className="spring-press group flex w-fit items-center gap-3 rounded-full border border-accent-300/15 bg-white/50 py-2 pl-4 pr-2 backdrop-blur-md transition-colors duration-300 hover:bg-accent-300 hover:text-[#FAFAF9] 2xl:text-body-1"
+      >
+        <span className="font-extrabold uppercase">Back to top</span>
+        <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-accent-300 text-[#FAFAF9] transition-colors duration-300 group-hover:bg-[#FAFAF9] group-hover:text-accent-300">
           <svg
-            className="-rotate-90"
-            width="24"
-            height="24"
-            viewBox="0 0 200 200"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-4 w-4 transition-transform duration-500 ease-apple group-hover:-translate-y-0.5"
             fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
-            {" "}
-            <g clipPath="url(#clip0_238_1313)">
-              {" "}
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M4.37114e-06 2.76541e-06L7.54022e-06 50L100 100L2.18557e-06 150L0 200L100 150L100 200L200 150V100V50L100 0V50L4.37114e-06 2.76541e-06ZM100 50L100 100L100 150L200 100L100 50Z"
-                fill="url(#paint0_linear_238_1313)"
-              />{" "}
-            </g>{" "}
-            <defs>
-              {" "}
-              <linearGradient
-                id="paint0_linear_238_1313"
-                x1="14"
-                y1="26"
-                x2="179"
-                y2="179.5"
-                gradientUnits="userSpaceOnUse"
-              >
-                {" "}
-                <stop stopColor="#D1D1C7" />{" "}
-              </linearGradient>{" "}
-            </defs>{" "}
+            <path d="M12 19V5M5 12l7-7 7 7" />
           </svg>
         </span>
       </button>

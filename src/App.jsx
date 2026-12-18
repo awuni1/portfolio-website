@@ -8,8 +8,7 @@ import Hero from "./components/homepage/Hero";
 import Role from "./components/homepage/Role";
 import About from "./components/homepage/About";
 import Services from "./components/homepage/Services";
-import Works from "./components/homepage/Works";
-import Contact from "./components/homepage/Contact";
+import Works from "./components/homepage/Works";import Contact from "./components/homepage/Contact";
 import Footer from "./components/ui/Footer";
 
 const App = () => {
@@ -30,12 +29,18 @@ const App = () => {
           trigger: heading,
           start: "top 550px",
           end: "bottom 550px",
-          animation: gsap.to(individualHeading, {
-            opacity: 1,
-            y: 0,
-            ease: "power4.out",
-            duration: 1,
-          }),
+          animation: gsap.fromTo(
+            individualHeading,
+            { filter: "blur(12px)" },
+            {
+              opacity: 1,
+              y: 0,
+              filter: "blur(0px)",
+              ease: "expo.out",
+              duration: 1.4,
+              clearProps: "filter",
+            }
+          ),
           toggleActions: "play none none none",
 
         });
@@ -51,7 +56,7 @@ const App = () => {
       <NavBar sectionRefs={sectionRefs.current} />{" "}
       {/* passing sectionRefs props to give access to Navbar, Navbar can then access the props which have access to the array of sectionRef and loop over it */}
       <Hero />
-      <main className="px-5 md:px-10 xl:px-20 2xl:px-28">
+      <main id="main" tabIndex={-1} className="outline-none px-5 md:px-10 xl:px-20 2xl:px-28">
         <Role forwardedRef={(el) => (sectionRefs.current[0] = el)} />{" "}
         {/* forwardedRef props to pass into the child component to access the ref, then this will go into the useRef array  */}
         <About />

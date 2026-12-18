@@ -17,13 +17,27 @@ export default {
         'heading-3': ['clamp(2rem, 5vw, 2.75rem)'], 
         'special': ['clamp(2rem, 4vw, 3.25rem)'],
         'works-title': ['clamp(1.25rem, 2vw, 1.5rem)'],
-        'body-1': ['clamp(1.1rem, 2vw, 1.3rem)'], 
-        'body-2': ['clamp(1rem, 1.5vw, 1.5rem)'],
-        'body-3': '1.1rem',
-        'body-4': ['clamp(0.75rem, 3vw, 1rem)'],
+        'body-1': ['clamp(1.0625rem, 1.6vw, 1.3125rem)', { lineHeight: '1.6' }],
+        'body-2': ['clamp(1rem, 1.3vw, 1.1875rem)', { lineHeight: '1.55' }],
+        'body-3': '1.0625rem',
+        'body-4': ['clamp(0.75rem, 2.4vw, 0.875rem)'],
       },
       letterSpacing: {
-        'headings': '-0.03em'
+        'headings': '-0.04em'
+      },
+      transitionTimingFunction: {
+        // Slight overshoot, like a spring settling
+        'spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'apple': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+      },
+      keyframes: {
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        fadeInUp: 'fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
       fontFamily: {
         'general': ['GeneralSans-Variable', 'sans-serif'],

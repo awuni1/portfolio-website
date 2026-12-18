@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import { ScrollTrigger } from "gsap/all";
 import { gsap } from "gsap";
 import Heading from "../ui/Heading";
+import { hasFinePointer, prefersReducedMotion } from "../../lib/motion";
 
 const EMAIL = "Wuniabdulai19@gmail.com";
 
@@ -25,15 +26,23 @@ export default function Contact() {
       start: "180px bottom",
       animation: gsap
         .timeline()
-        .to(
+        .fromTo(
           heading.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
+          { filter: "blur(10px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", ease: "expo.out", duration: 1.4, clearProps: "filter" },
           0
         )
-        .to(
+        .fromTo(
           body.current,
-          { opacity: 1, y: 0, ease: "power4.out", duration: 1.25 },
-          0.2
+          { filter: "blur(10px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", ease: "expo.out", duration: 1.4, clearProps: "filter" },
+          0.15
+        )
+        .fromTo(
+          "#contact form, #contact [data-details]",
+          { opacity: 0, y: 40, filter: "blur(8px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", ease: "expo.out", duration: 1.4, stagger: 0.15, clearProps: "filter,transform" },
+          0.3
         ),
       toggleActions: "play none none none",
     });
@@ -52,7 +61,7 @@ export default function Contact() {
   // Magnetic Send button
   useEffect(() => {
     const el = sendBtn.current;
-    if (!el) return;
+    if (!el || !hasFinePointer || prefersReducedMotion) return;
     const move = (e) => {
       const r = el.getBoundingClientRect();
       const x = e.clientX - r.left - r.width / 2;
@@ -174,8 +183,12 @@ export default function Contact() {
                 >
                   Your name
                 </label>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 rounded-full bg-accent-400 transition-transform duration-700 ease-apple peer-focus:scale-x-100"
+                />
                 {errors.name && (
-                  <p className="mt-1 font-mono text-xs text-red-600">
+                  <p className="absolute -bottom-6 left-0 font-mono text-xs text-red-600">
                     {errors.name}
                   </p>
                 )}
@@ -194,8 +207,12 @@ export default function Contact() {
                 >
                   Your email
                 </label>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 rounded-full bg-accent-400 transition-transform duration-700 ease-apple peer-focus:scale-x-100"
+                />
                 {errors.email && (
-                  <p className="mt-1 font-mono text-xs text-red-600">
+                  <p className="absolute -bottom-6 left-0 font-mono text-xs text-red-600">
                     {errors.email}
                   </p>
                 )}
@@ -214,8 +231,12 @@ export default function Contact() {
                 >
                   Your message
                 </label>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 rounded-full bg-accent-400 transition-transform duration-700 ease-apple peer-focus:scale-x-100"
+                />
                 {errors.message && (
-                  <p className="mt-1 font-mono text-xs text-red-600">
+                  <p className="absolute -bottom-6 left-0 font-mono text-xs text-red-600">
                     {errors.message}
                   </p>
                 )}
@@ -226,7 +247,7 @@ export default function Contact() {
                 ref={sendBtn}
                 type="submit"
                 disabled={status === "loading"}
-                className="button group relative border duration-200 hover:border-accent-400 hover:bg-transparent disabled:opacity-60"
+                className="button spring-press group relative border shadow-[0_12px_30px_-14px_rgba(14,14,12,0.7)] duration-200 hover:border-accent-400 hover:bg-transparent hover:shadow-none disabled:opacity-60"
               >
                 <span className="relative flex items-center gap-2">
                   {status === "loading" && (
@@ -255,7 +276,10 @@ export default function Contact() {
             </div>
           </form>
         </div>
-        <div className="col-span-2 grid grid-cols-1 gap-x-4 gap-y-8 text-accent-300 sm:grid-cols-2 sm:gap-y-0 md:grid-cols-1">
+        <div
+          data-details
+          className="col-span-2 grid h-fit grid-cols-1 gap-x-4 gap-y-8 rounded-3xl border border-white/80 bg-white/55 p-7 text-accent-300 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_30px_70px_-35px_rgba(14,14,12,0.35)] backdrop-blur-2xl backdrop-saturate-150 sm:grid-cols-2 md:grid-cols-1 md:gap-y-10 2xl:p-12"
+        >
           <div className="space-y-3 ">
             <h4 className="text-body-1 2xl:text-4xl font-semibold">
               Contact Details
@@ -273,7 +297,7 @@ export default function Contact() {
                 />
                 <span className="absolute -bottom-0 left-0 h-[0.12em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
                 {copied && (
-                  <span className="absolute -top-7 left-0 rounded bg-accent-400 px-2 py-1 font-mono text-xs text-secondary-100">
+                  <span className="absolute -top-9 left-0 animate-fadeInUp rounded-full bg-accent-400/85 px-3 py-1.5 font-mono text-xs text-[#FAFAF9] shadow-lg backdrop-blur-md [animation-duration:300ms]">
                     Copied!
                   </span>
                 )}

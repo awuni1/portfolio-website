@@ -1,54 +1,67 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { hasFinePointer, prefersReducedMotion } from "../../lib/motion";
+
+// Custom cursor: mouse/trackpad only, never on touch, off for reduced motion.
+// Position updates go through gsap.quickTo, so mouse movement never re-renders React.
+const ENABLED = hasFinePointer && !prefersReducedMotion;
 
 export default function Cursor() {
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const curs = useRef(null);
   const svg = useRef(null);
 
   useEffect(() => {
-    // TODO Learn useContext and useRef here
-    const images = document.querySelectorAll(".img");
+    if (!ENABLED) return;
+    const el = curs.current;
+    document.documentElement.classList.add("has-custom-cursor");
+    gsap.set(el, { xPercent: -50, yPercent: -50 });
 
-    const tl = gsap.timeline({ paused: true });
+    const xTo = gsap.quickTo(el, "x", { duration: 0.15, ease: "power3.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.15, ease: "power3.out" });
 
-    tl.to(curs.current, { height: "112px", width:"112px", ease: "expo.inout" }).to(
-      svg.current,
-      { opacity: 1, width: "96px", height:"96px" },
-      0
-    );
+    const grow = gsap
+      .timeline({ paused: true })
+      .to(el, { width: 112, height: 112, duration: 0.35, ease: "expo.out" })
+      .to(svg.current, { opacity: 1, width: 96, height: 96, duration: 0.35 }, 0);
 
-    images.forEach((img) => {
-      img.addEventListener("mouseenter", function () {
-        tl.play();
-      });
+    const move = (e) => {
+      gsap.set(el, { opacity: 1 });
+      xTo(e.clientX);
+      yTo(e.clientY);
+    };
+    const hide = () => gsap.to(el, { opacity: 0, duration: 0.2 });
 
-      img.addEventListener("mouseleave", function () {
-        tl.reverse();
-        tl.eventCallback("onReverseComplete", function () {
-          gsap.set(svg.current, { opacity: 0 }); // Hide the SVG element
-          gsap.set(curs.current, { height: "12px", width:"12px" }); // Hide the SVG element
-        });
-      });
-    });
+    // Event delegation: works for project cards rendered or re-filtered later.
+    const over = (e) => {
+      if (e.target.closest(".img")) grow.play();
+    };
+    const out = (e) => {
+      const from = e.target.closest(".img");
+      if (from && !from.contains(e.relatedTarget)) grow.reverse();
+    };
 
-    function moveCursor(e) {
-      setCursor({ x: e.clientX, y: e.clientY });
-    }
-    document.addEventListener("mousemove", moveCursor);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerover", over);
+    document.addEventListener("pointerout", out);
+    document.documentElement.addEventListener("pointerleave", hide);
 
     return () => {
-      document.removeEventListener("mousemove", moveCursor);
+      document.documentElement.classList.remove("has-custom-cursor");
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerover", over);
+      document.removeEventListener("pointerout", out);
+      document.documentElement.removeEventListener("pointerleave", hide);
+      grow.kill();
     };
   }, []);
 
-  const { x, y } = cursor;
+  if (!ENABLED) return null;
 
   return (
     <div
       ref={curs}
-      className="cursor pointer-events-none fixed left-1/2 top-1/2 z-[999] hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-secondary-600 sm:flex"
-      style={{ left: `${x}px`, top: `${y}px` }}
+      aria-hidden="true"
+      className="cursor pointer-events-none fixed left-0 top-0 z-[999] flex h-3 w-3 items-center justify-center rounded-full bg-secondary-600 opacity-0 will-change-transform"
     >
       <svg
         ref={svg}

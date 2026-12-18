@@ -44,11 +44,48 @@
   }
 
 
- @media (min-width: 640px) {
-  * {
-    cursor: none
+  /* Custom cursor only on mouse/trackpad devices (class set by Cursor.jsx) */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none;
   }
-}
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Visible keyboard focus for every interactive element */
+  :focus-visible {
+    outline: 2px solid #8C8C73;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 1000;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    background: #0E0E0C;
+    color: #FAFAF9;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
   a,
   p,
   span {
@@ -73,7 +110,46 @@
 
 @layer components {
   .button {
-    @apply  bg-accent-300 px-8 py-3 text-secondary-200 rounded-full
+    @apply bg-accent-300 px-8 py-3 text-secondary-200 rounded-full;
+  }
+
+  /* Spring press: buttons dip slightly when pressed and bounce back */
+  .spring-press {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .spring-press:hover {
+    transform: scale(1.03);
+  }
+  .spring-press:active {
+    transform: scale(0.96);
+    transition-duration: 0.12s;
+  }
+
+  /* Device frames for project screenshots */
+  .device-laptop {
+    @apply relative rounded-[14px] bg-[#0b0b0c] p-[1.6%] pb-[2.2%];
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+      0 30px 60px -20px rgba(0, 0, 0, 0.45), 0 12px 24px -12px rgba(0, 0, 0, 0.3);
+  }
+  .device-laptop::before {
+    /* camera notch */
+    content: "";
+    @apply absolute left-1/2 top-[0.6%] h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-[#1d1d20];
+  }
+  .device-laptop-base {
+    @apply mx-auto h-[10px] w-[108%] -translate-x-[3.7%] rounded-b-[14px];
+    background: linear-gradient(to bottom, #d8d9dd, #a7a8ad);
+    box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.45);
+  }
+  .device-laptop-base::after {
+    content: "";
+    @apply mx-auto block h-[4px] w-[16%] rounded-b-md bg-[#8e8f94];
+  }
+  .device-phone {
+    @apply relative mx-auto rounded-[2.2rem] bg-[#0b0b0c] p-[3%];
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+      0 30px 60px -20px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -86,6 +162,21 @@
   @media (min-width: 768px) {
     .title {
       line-height: clamp(6rem, 16vw, 10rem);
+    }
+  }
+
+  /* Outline line in the hero fills in when hovered (mouse/trackpad) */
+  @media (hover: hover) {
+    .hero-outline {
+      background-image: linear-gradient(90deg, #262626, #262626);
+      background-size: 0% 100%;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-outline:hover {
+      background-size: 100% 100%;
     }
   }
 

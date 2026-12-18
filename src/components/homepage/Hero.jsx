@@ -1,68 +1,136 @@
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useEffect, useState } from "react";
 import heroImg from "/src/assets/images/heroimg.webp";
+import { hasFinePointer, prefersReducedMotion } from "../../lib/motion";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ROLES = ["Mobile Developer", "Full Stack Developer"];
 const ROLES_BOTTOM = ["Web Developer", "Mobile Developer", "Full Stack Developer"];
 
+// Swap a role label with a soft blur, Apple-style.
+function swap(el, update) {
+  gsap.to(el, {
+    opacity: 0,
+    y: -8,
+    filter: "blur(6px)",
+    duration: 0.35,
+    ease: "power2.in",
+    onComplete: () => {
+      update();
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 8, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }
+      );
+    },
+  });
+}
+
 export default function Hero() {
+  const section = useRef(null);
   const img = useRef(null);
   const imgContainer = useRef(null);
   const titles = useRef([]);
+  const rows = useRef([]);
   const scrollLine = useRef(null);
   const scroll = useRef(null);
   const subtitleRef = useRef(null);
   const subtitleBottomRef = useRef(null);
   const card = useRef(null);
+  const cardWrap = useRef(null);
+  const imgWrap = useRef(null);
   const [roleIdx, setRoleIdx] = useState(0);
   const [roleBottomIdx, setRoleBottomIdx] = useState(0);
 
+  // Intro: image settles, lines rise one after another, card floats up.
   useEffect(() => {
-    const tl = gsap.timeline({ repeat: -1 });
-    tl.from(scrollLine.current, {
+    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    tl.fromTo(imgContainer.current, { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 2 })
+      .fromTo(img.current, { scale: 1.6 }, { scale: 1.1, duration: 2.2 }, 0)
+      .to(titles.current, { y: 0, duration: 1.4, stagger: 0.12 }, 0.35)
+      .fromTo(
+        card.current,
+        { y: 40, opacity: 0, filter: "blur(10px)" },
+        { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.2, clearProps: "filter" },
+        0.9
+      )
+      .fromTo(scroll.current, { opacity: 0 }, { opacity: 1, duration: 1 }, 1.2);
+
+    const loop = gsap.timeline({ repeat: -1 }).from(scrollLine.current, {
       translateX: -40,
       duration: 1.5,
       ease: "power4.inOut",
     });
+    return () => {
+      tl.kill();
+      loop.kill();
+    };
   }, []);
 
+  // Scroll: the three lines drift apart, the image pushes back and fades.
   useEffect(() => {
-    const tl = gsap.timeline();
-    tl.from(imgContainer.current, {
-      scale: 1.3,
-      duration: 3.25,
-      ease: "power3.inOut",
-    })
-      .from(img.current, { scale: 2, duration: 3.2, ease: "power4.inOut" }, "-=3.1")
-      .to(titles.current, { y: 0, duration: 2, ease: "power4.inOut" }, "-=2.5")
-      .from(scroll.current, { opacity: 0, duration: 1, ease: "out" }, "-=2");
+    if (prefersReducedMotion) return;
+    const st = { trigger: section.current, start: "top top", end: "bottom top", scrub: 0.6 };
+    const tl = gsap.timeline({ scrollTrigger: st });
+    tl.to(rows.current[0], { xPercent: -12, ease: "none" }, 0)
+      .to(rows.current[1], { xPercent: 12, ease: "none" }, 0)
+      .to(rows.current[2], { xPercent: -18, ease: "none" }, 0)
+      .fromTo(imgWrap.current, { scale: 1, opacity: 1 }, { scale: 0.86, opacity: 0.3, ease: "none" }, 0)
+      .fromTo(cardWrap.current, { yPercent: 0, opacity: 1 }, { yPercent: -120, opacity: 0, ease: "none" }, 0);
+    return () => {
+      tl.scrollTrigger?.kill();
+      tl.kill();
+    };
   }, []);
 
+  // Depth: layers follow the cursor at different speeds (mouse/trackpad only).
   useEffect(() => {
-    const id = setInterval(() => {
-      gsap.to(subtitleRef.current, {
-        opacity: 0, y: -10, duration: 0.35, ease: "power2.in",
-        onComplete: () => {
-          setRoleIdx((i) => (i + 1) % ROLES.length);
-          gsap.fromTo(subtitleRef.current, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
-        },
+    if (!hasFinePointer || prefersReducedMotion) return;
+    const el = section.current;
+    const layers = [
+      { node: imgContainer.current, depth: -18 },
+      { node: rows.current[0], depth: 10 },
+      { node: rows.current[1], depth: 22 },
+      { node: rows.current[2], depth: 34 },
+      { node: cardWrap.current, depth: 14 },
+    ].filter((l) => l.node);
+    const movers = layers.map(({ node, depth }) => ({
+      depth,
+      x: gsap.quickTo(node, "x", { duration: 1.2, ease: "power3.out" }),
+      y: gsap.quickTo(node, "y", { duration: 1.2, ease: "power3.out" }),
+    }));
+    const move = (e) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      movers.forEach((m) => {
+        m.x(nx * m.depth);
+        m.y(ny * m.depth * 0.6);
       });
-    }, 2800);
+    };
+    const leave = () => movers.forEach((m) => (m.x(0), m.y(0)));
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
+  // Rotating roles.
+  useEffect(() => {
+    const id = setInterval(() => swap(subtitleRef.current, () => setRoleIdx((i) => (i + 1) % ROLES.length)), 2800);
     return () => clearInterval(id);
   }, []);
 
   useEffect(() => {
     let intervalId;
     const startDelay = setTimeout(() => {
-      intervalId = setInterval(() => {
-        gsap.to(subtitleBottomRef.current, {
-          opacity: 0, y: -10, duration: 0.35, ease: "power2.in",
-          onComplete: () => {
-            setRoleBottomIdx((i) => (i + 1) % ROLES_BOTTOM.length);
-            gsap.fromTo(subtitleBottomRef.current, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
-          },
-        });
-      }, 2800);
+      intervalId = setInterval(
+        () => swap(subtitleBottomRef.current, () => setRoleBottomIdx((i) => (i + 1) % ROLES_BOTTOM.length)),
+        2800
+      );
     }, 1400);
     return () => {
       clearTimeout(startDelay);
@@ -72,82 +140,93 @@ export default function Hero() {
 
   return (
     <section
+      ref={section}
       id="hero"
-      className="hero relative flex flex-col items-center justify-center gap-8 w-full pt-24 pb-16 sm:h-screen sm:pt-0 sm:pb-0 select-none sm:gap-0"
+      className="hero relative flex min-h-[100svh] w-full select-none flex-col items-center justify-center overflow-hidden pb-40 pt-24 sm:h-[100svh] sm:pb-0 sm:pt-0"
       aria-label="hero"
     >
-      <div className="z-10 flex flex-col w-full items-center text-title 2xl:text-[10vw] 2xl:space-y-16 font-bold uppercase text-accent-300">
-        <div className="title 2xl:py-16">
-          <h1 ref={(el) => (titles.current[0] = el)} className="translate-y-96 overflow-visible">
-            Hey, I&apos;m Wuni
-          </h1>
-        </div>
-        <div className="title 2xl:py-16">
-          <h1 ref={(el) => (titles.current[1] = el)} className="translate-y-96 font-outline-3 md:font-outline-4 text-transparent overflow-visible">
-            Hey, I&apos;m Wuni
-          </h1>
-        </div>
-        <div className="title hidden md:block 2xl:py-16">
-          <h1 ref={(el) => (titles.current[2] = el)} className="translate-y-96">
-            Hey, I&apos;m Wuni
-          </h1>
-        </div>
-      </div>
-
-      {/* Cycling role card — pinned to bottom-center of hero */}
-      <div className="relative sm:absolute sm:bottom-[5%] left-0 right-0 flex justify-center z-20 w-full px-4 sm:px-0">
+      {/* Soft ambient light behind everything */}
       <div
-        ref={card}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
         style={{
-          minWidth: "320px",
-          background: "#FAFAF9",
-          border: "2px solid #262626",
-          borderRadius: "16px",
-          padding: "16px 22px",
-          boxShadow: "0 20px 50px -10px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.2)",
+          background:
+            "radial-gradient(ellipse 60% 50% at 50% 45%, rgba(255,255,255,0.9) 0%, rgba(250,250,249,0) 70%)",
         }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
-          <span className="relative inline-flex h-2 w-2 flex-shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
-          </span>
-          <span
-            ref={subtitleRef}
-            style={{ fontFamily: "ui-monospace, SFMono-Regular, monospace", fontSize: "14px", color: "#262626", letterSpacing: "0.05em" }}
-          >
-            <span style={{ color: "#8C8C73" }}>{"// "}</span>
-            {ROLES[roleIdx]}
-          </span>
+      />
+
+      <div className="relative z-10 flex w-full flex-col items-center text-title font-bold uppercase text-accent-300 2xl:space-y-16 2xl:text-[10vw]">
+        <div ref={(el) => (rows.current[0] = el)} className="will-change-transform">
+          <div className="title 2xl:py-16">
+            <h1 ref={(el) => (titles.current[0] = el)} className="translate-y-96 overflow-visible">
+              Hey, I&apos;m Wuni
+            </h1>
+          </div>
         </div>
-        <div style={{ height: "1px", background: "rgba(140,140,115,0.4)", width: "100%", margin: "8px 0" }}></div>
-        <div
-          ref={subtitleBottomRef}
-          style={{
-            display: "block",
-            fontFamily: "ui-monospace, SFMono-Regular, monospace",
-            fontSize: "14px",
-            color: "#262626",
-            letterSpacing: "0.05em",
-            marginTop: "10px",
-            paddingLeft: "20px",
-          }}
-        >
-          <span style={{ color: "#8C8C73" }}>{"// "}</span>
-          {ROLES_BOTTOM[roleBottomIdx]}
+        <div ref={(el) => (rows.current[1] = el)} className="will-change-transform">
+          <div className="title 2xl:py-16">
+            <p
+              aria-hidden="true"
+              ref={(el) => (titles.current[1] = el)}
+              className="hero-outline translate-y-96 overflow-visible font-outline-3 text-transparent md:font-outline-4"
+            >
+              Hey, I&apos;m Wuni
+            </p>
+          </div>
         </div>
-      </div>
+        <div ref={(el) => (rows.current[2] = el)} className="hidden will-change-transform md:block">
+          <div className="title 2xl:py-16">
+            <p aria-hidden="true" ref={(el) => (titles.current[2] = el)} className="translate-y-96">
+              Hey, I&apos;m Wuni
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div ref={imgContainer} className="absolute mx-auto w-[55%] overflow-hidden rounded-md">
+      {/* Cycling role card: frosted glass */}
+      <div ref={cardWrap} className="absolute bottom-[13%] sm:bottom-[6%] left-0 right-0 z-20 flex w-full justify-center px-4 sm:px-0">
+        <div
+          ref={card}
+          className="min-w-[300px] rounded-2xl border border-white/70 bg-white/55 px-6 py-4 opacity-0 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_24px_60px_-20px_rgba(14,14,12,0.35),0_4px_14px_rgba(14,14,12,0.08)] backdrop-blur-2xl backdrop-saturate-150 sm:min-w-[340px]"
+        >
+          <div className="mb-2.5 flex items-center gap-3">
+            <span className="relative inline-flex h-2 w-2 flex-shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75"></span>
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+            </span>
+            <span ref={subtitleRef} className="font-mono text-sm tracking-wide text-accent-300">
+              <span className="text-secondary-600">{"// "}</span>
+              {ROLES[roleIdx]}
+            </span>
+          </div>
+          <div className="my-2 h-px w-full bg-gradient-to-r from-transparent via-secondary-500/50 to-transparent"></div>
+          <div ref={subtitleBottomRef} className="mt-2.5 block pl-5 font-mono text-sm tracking-wide text-accent-300">
+            <span className="text-secondary-600">{"// "}</span>
+            {ROLES_BOTTOM[roleBottomIdx]}
+          </div>
+        </div>
+      </div>
+
+      <div ref={imgWrap} className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div
+        ref={imgContainer}
+        className="mx-auto w-[82%] overflow-hidden rounded-2xl opacity-0 shadow-[0_40px_120px_-40px_rgba(14,14,12,0.25)] sm:w-[55%] will-change-transform"
+      >
         <img
           ref={img}
-          className="scale-110 aspect-[11/16] sm:aspect-[5/6] md:aspect-[7/7] rounded-md opacity-50 lg:aspect-[11/9] w-full h-auto"
+          className="aspect-[11/16] h-auto w-full rounded-2xl opacity-50 sm:aspect-[5/6] md:aspect-[7/7] lg:aspect-[11/9]"
           src={heroImg}
-          alt="Abstract cubic background image."
+          alt=""
+          fetchpriority="high"
         />
       </div>
-      <div ref={scroll} className="absolute bottom-12 right-0 flex flex-col items-center justify-center space-y-8">
+      </div>
+
+      <div
+        ref={scroll}
+        aria-hidden="true"
+        className="absolute bottom-12 right-0 hidden flex-col items-center justify-center space-y-8 opacity-0 sm:flex"
+      >
         <span className="rotate-90 text-body-3">scroll</span>
         <div className="relative h-1 w-10 rotate-90 overflow-hidden">
           <span ref={scrollLine} className="absolute h-[0.08em] w-10 translate-x-10 bg-accent-300"></span>

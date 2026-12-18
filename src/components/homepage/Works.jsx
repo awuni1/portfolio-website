@@ -1,20 +1,37 @@
-import { useState } from "react";
-import mansa from "/src/assets/images/mansaweb.webp";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import mansa from "/src/assets/images/mansa-to-mansa.webp";
+import aniwa from "/src/assets/images/aniwa.webp";
 import bihr from "/src/assets/images/bihr.webp";
 import learnova from "/src/assets/images/learnovate.jpeg";
-import mansaAdmin from "/src/assets/images/mansa-admin.webp";
-import gasppy from "/src/assets/images/gasppy.webp";
+import mansaAdmin from "/src/assets/images/mansa-admin-login.webp";
+import gasppy from "/src/assets/images/gasppy-clean.webp";
 import akumai from "/src/assets/images/akumai.webp";
 import Projects from "../ui/Projects";
 import Heading from "../ui/Heading";
 
 const PROJECTS = [
   {
+    id: "aniwa",
+    layout: "col-span-1 md:col-span-12",
+    category: "Full-stack",
+    props: {
+      link: "https://aniwa-wine.vercel.app",
+      img: aniwa,
+      alt: "Aniwa deforestation monitoring platform for Ghana",
+      name: "Aniwa — Deforestation Monitoring (NASA Space Apps 2026)",
+      type: "Full Stack Development • On-device AI",
+      year: "2026",
+      tools: "NASA Earth Data • On-device AI • Telegram Alerts",
+    },
+  },
+  {
     id: "mansa",
     layout: "col-span-1 md:col-span-12",
     category: "Full-stack",
     props: {
-      link: "#",
+      link: "https://mansa-to-mansa.org",
       img: mansa,
       alt: "Mansa-to-Mansa website mockup",
       name: "Mansa-to-Mansa Website",
@@ -28,7 +45,7 @@ const PROJECTS = [
     layout: "col-span-1 pt-0 md:col-span-7 md:pt-16",
     category: "Frontend",
     props: {
-      link: "#",
+      link: "https://www.bihr-gh.org/",
       img: bihr,
       alt: "BridgeCare Institute for Health Research website mockup",
       name: "BridgeCare Institute for Health Research",
@@ -70,6 +87,7 @@ const PROJECTS = [
     layout: "col-span-1 h-fit md:col-span-4",
     category: "Mobile",
     props: {
+      device: "none",
       link: "#",
       img: learnova,
       alt: "Learnova smart learning app mockup",
@@ -99,11 +117,63 @@ const FILTERS = ["All", "Frontend", "Mobile", "Full-stack"];
 
 export default function Works({ forwardedRef }) {
   const [active, setActive] = useState("All");
+  const grid = useRef(null);
+  const segment = useRef(null);
+  const indicator = useRef(null);
+  const firstRun = useRef(true);
 
   const visible =
     active === "All"
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === active);
+
+  // Cards rise in from a soft blur as they scroll into view.
+  useEffect(() => {
+    const cards = grid.current.querySelectorAll("[data-card]");
+    gsap.set(cards, { opacity: 0, y: 80, filter: "blur(10px)" });
+    const triggers = ScrollTrigger.batch(cards, {
+      start: "top 90%",
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 1.3,
+          stagger: 0.12,
+          ease: "expo.out",
+          clearProps: "filter,transform",
+        }),
+    });
+    return () => triggers.forEach((t) => t.kill());
+  }, []);
+
+  // After a filter change, the remaining cards re-settle quickly.
+  useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
+    const cards = grid.current.querySelectorAll("[data-card]");
+    gsap.fromTo(
+      cards,
+      { opacity: 0, y: 30, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, stagger: 0.07, ease: "expo.out", clearProps: "filter,transform" }
+    );
+    ScrollTrigger.refresh();
+  }, [active]);
+
+  // Segmented control: the highlight glides to the selected option.
+  useLayoutEffect(() => {
+    const move = () => {
+      const btn = segment.current?.querySelector('[aria-pressed="true"]');
+      if (!btn) return;
+      gsap.to(indicator.current, { x: btn.offsetLeft, width: btn.offsetWidth, duration: 0.55, ease: "expo.out" });
+    };
+    move();
+    window.addEventListener("resize", move);
+    return () => window.removeEventListener("resize", move);
+  }, [active]);
 
   return (
     <section
@@ -113,34 +183,40 @@ export default function Works({ forwardedRef }) {
     >
       <Heading number="03" title="Projects" />
 
-      {/* Filter chips */}
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-        {FILTERS.map((f) => {
-          const isActive = active === f;
-          return (
-            <button
-              key={f}
-              onClick={() => setActive(f)}
-              className={`rounded-full border px-5 py-2 font-mono text-body-4 uppercase tracking-widest transition-all duration-300 2xl:text-2xl ${
-                isActive
-                  ? "border-accent-400 bg-accent-400 text-secondary-100"
-                  : "border-secondary-600/60 bg-transparent text-secondary-700 hover:border-accent-400 hover:text-accent-400"
-              }`}
-              aria-pressed={isActive}
-            >
-              {f}
-            </button>
-          );
-        })}
+      {/* Filter: Apple-style segmented control */}
+      <div className="mt-10 flex justify-center">
+        <div
+          ref={segment}
+          role="group"
+          aria-label="Filter projects"
+          className="relative flex max-w-full overflow-x-auto rounded-full border border-secondary-600/30 bg-secondary-600/10 p-1 backdrop-blur-xl [scrollbar-width:none]"
+        >
+          <span
+            ref={indicator}
+            aria-hidden="true"
+            className="absolute bottom-1 left-0 top-1 rounded-full bg-secondary-200 shadow-[0_6px_20px_-8px_rgba(0,0,0,0.6)]"
+          />
+          {FILTERS.map((f) => {
+            const isActive = active === f;
+            return (
+              <button
+                key={f}
+                onClick={() => setActive(f)}
+                className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 font-mono text-body-4 uppercase tracking-widest transition-colors duration-300 sm:px-5 2xl:text-2xl ${
+                  isActive ? "text-accent-400" : "text-secondary-500 hover:text-secondary-300"
+                }`}
+                aria-pressed={isActive}
+              >
+                {f}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
+      <div ref={grid} className="mt-12 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
         {visible.map((p) => (
-          <div
-            key={p.id}
-            className={`${p.layout} animate-fadeInUp`}
-            style={{ animationDuration: "500ms" }}
-          >
+          <div key={p.id} data-card className={p.layout}>
             <Projects {...p.props} />
           </div>
         ))}
