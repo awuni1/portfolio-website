@@ -7,7 +7,7 @@ import bihr from "/src/assets/images/bihr.webp";
 import fenton from "/src/assets/images/fenton.webp";
 import learnova from "/src/assets/images/learnovate.jpeg";
 import mansaAdmin from "/src/assets/images/mansa-admin-login.webp";
-import gasppy from "/src/assets/images/gasppy-clean.webp";
+// import gasppy from "/src/assets/images/gasppy-clean.webp";
 import akumai from "/src/assets/images/akumai.webp";
 import Projects from "../ui/Projects";
 import Heading from "../ui/Heading";
@@ -71,7 +71,7 @@ const PROJECTS = [
   },
   {
     id: "fenton",
-    layout: "col-span-1 pt-0 md:col-span-12 md:pt-20",
+    layout: "col-span-1 h-fit pt-0 md:col-span-8 md:pt-20",
     category: "Frontend",
     props: {
       link: "https://mykefentongfc.com/",
@@ -83,20 +83,21 @@ const PROJECTS = [
       tools: "Next.js",
     },
   },
-  {
-    id: "gasppy",
-    layout: "col-span-1 h-fit pt-0 md:col-span-8 md:pt-20",
-    category: "Frontend",
-    props: {
-      link: "#",
-      img: gasppy,
-      alt: "Gassppy website mockup",
-      name: "Gassppy Website",
-      type: "Frontend Development",
-      year: "2026–Present",
-      tools: "React • TailwindCSS",
-    },
-  },
+  // Hidden for now. To restore: uncomment this and its import, and set Fenton back to md:col-span-12.
+  // {
+  //   id: "gasppy",
+  //   layout: "col-span-1 h-fit pt-0 md:col-span-8 md:pt-20",
+  //   category: "Frontend",
+  //   props: {
+  //     link: "#",
+  //     img: gasppy,
+  //     alt: "Gassppy website mockup",
+  //     name: "Gassppy Website",
+  //     type: "Frontend Development",
+  //     year: "2026–Present",
+  //     tools: "React • TailwindCSS",
+  //   },
+  // },
   {
     id: "learnova",
     layout: "col-span-1 h-fit md:col-span-4",
