@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import mansa from "/src/assets/images/mansa-to-mansa.webp";
 import aniwa from "/src/assets/images/aniwa.webp";
 import bihr from "/src/assets/images/bihr.webp";
+import fenton from "/src/assets/images/fenton.webp";
 import learnova from "/src/assets/images/learnovate.jpeg";
 import mansaAdmin from "/src/assets/images/mansa-admin-login.webp";
 import gasppy from "/src/assets/images/gasppy-clean.webp";
@@ -66,6 +67,20 @@ const PROJECTS = [
       type: "Full Stack Development",
       year: "2025",
       tools: "React • Django • PostgreSQL",
+    },
+  },
+  {
+    id: "fenton",
+    layout: "col-span-1 pt-0 md:col-span-12 md:pt-20",
+    category: "Frontend",
+    props: {
+      link: "https://mykefentongfc.com/",
+      img: fenton,
+      alt: "Fenton Global International website homepage",
+      name: "Fenton Global International",
+      type: "Frontend Development",
+      year: "2026",
+      tools: "Next.js",
     },
   },
   {
