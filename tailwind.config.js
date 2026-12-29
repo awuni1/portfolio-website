@@ -8,7 +8,9 @@ export default {
     
     extend: {
       screens: {
-        'md2': '872px'
+        'md2': '872px',
+        // Oversized type only on genuinely large screens, not wide laptop windows
+        '2xl': '1920px'
       },
       fontSize: {
         'title': ['clamp(3rem, 14vw, 9rem)'],

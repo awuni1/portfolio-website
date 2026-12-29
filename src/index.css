@@ -165,6 +165,23 @@
     }
   }
 
+  /* Hero lines scale from width AND height, so all three always fit between
+     the navbar and the role card, whatever the window size. */
+  .hero-title {
+    font-size: clamp(3rem, 14vw, 9rem);
+  }
+  .hero-title .title {
+    line-height: 1.2;
+  }
+  .hero-outline {
+    -webkit-text-stroke: 0.028em #0e0e0c;
+  }
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: clamp(3rem, min(11vw, calc((100svh - 260px) / 3.6)), 18rem);
+    }
+  }
+
   /* Outline line in the hero fills in when hovered (mouse/trackpad) */
   @media (hover: hover) {
     .hero-outline {

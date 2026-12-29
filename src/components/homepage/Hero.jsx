@@ -142,7 +142,7 @@ export default function Hero() {
     <section
       ref={section}
       id="hero"
-      className="hero relative flex min-h-[100svh] w-full select-none flex-col items-center justify-center overflow-hidden pb-40 pt-24 sm:h-[100svh] sm:pb-0 sm:pt-0"
+      className="hero relative flex min-h-[100svh] w-full select-none flex-col items-center justify-center overflow-hidden pb-40 pt-24 sm:h-[100svh] sm:pb-[150px] sm:pt-[110px]"
       aria-label="hero"
     >
       {/* Soft ambient light behind everything */}
@@ -155,28 +155,28 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 flex w-full flex-col items-center text-title font-bold uppercase text-accent-300 2xl:space-y-16 2xl:text-[10vw]">
+      <div className="relative z-10 flex w-full flex-col items-center hero-title font-general font-bold uppercase tracking-headings text-accent-300">
         <div ref={(el) => (rows.current[0] = el)} className="will-change-transform">
-          <div className="title 2xl:py-16">
+          <div className="title">
             <h1 ref={(el) => (titles.current[0] = el)} className="translate-y-96 overflow-visible">
               Hey, I&apos;m Wuni
             </h1>
           </div>
         </div>
         <div ref={(el) => (rows.current[1] = el)} className="will-change-transform">
-          <div className="title 2xl:py-16">
+          <div className="title">
             <p
               aria-hidden="true"
               ref={(el) => (titles.current[1] = el)}
-              className="hero-outline translate-y-96 overflow-visible font-outline-3 text-transparent md:font-outline-4"
+              className="hero-outline translate-y-96 overflow-visible font-general font-bold tracking-headings text-transparent"
             >
               Hey, I&apos;m Wuni
             </p>
           </div>
         </div>
         <div ref={(el) => (rows.current[2] = el)} className="hidden will-change-transform md:block">
-          <div className="title 2xl:py-16">
-            <p aria-hidden="true" ref={(el) => (titles.current[2] = el)} className="translate-y-96">
+          <div className="title">
+            <p aria-hidden="true" ref={(el) => (titles.current[2] = el)} className="translate-y-96 font-general font-bold tracking-headings">
               Hey, I&apos;m Wuni
             </p>
           </div>
@@ -207,14 +207,14 @@ export default function Hero() {
         </div>
       </div>
 
-      <div ref={imgWrap} className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div ref={imgWrap} className="pointer-events-none absolute inset-0 flex items-center justify-center sm:pb-10 sm:pt-[90px]">
       <div
         ref={imgContainer}
         className="mx-auto w-[82%] overflow-hidden rounded-2xl opacity-0 shadow-[0_40px_120px_-40px_rgba(14,14,12,0.25)] sm:w-[55%] will-change-transform"
       >
         <img
           ref={img}
-          className="aspect-[11/16] h-auto w-full rounded-2xl opacity-50 sm:aspect-[5/6] md:aspect-[7/7] lg:aspect-[11/9]"
+          className="aspect-[11/16] h-auto max-h-[74svh] w-full rounded-2xl object-cover opacity-50 sm:aspect-[5/6] md:aspect-[7/7] lg:aspect-[11/9]"
           src={heroImg}
           alt=""
           fetchpriority="high"
@@ -225,7 +225,7 @@ export default function Hero() {
       <div
         ref={scroll}
         aria-hidden="true"
-        className="absolute bottom-12 right-0 hidden flex-col items-center justify-center space-y-8 opacity-0 sm:flex"
+        className="absolute bottom-36 right-0 hidden flex-col items-center justify-center space-y-8 opacity-0 sm:flex"
       >
         <span className="rotate-90 text-body-3">scroll</span>
         <div className="relative h-1 w-10 rotate-90 overflow-hidden">

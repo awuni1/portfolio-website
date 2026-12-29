@@ -137,7 +137,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="my-[10%] overflow-hidden"
+      className="my-[10%] overflow-hidden pb-20"
       aria-label="contact me"
     >
       <Heading number="04" title="Contact" />
@@ -284,16 +284,16 @@ export default function Contact() {
             <h4 className="text-body-1 2xl:text-4xl font-semibold">
               Contact Details
             </h4>
-            <div className="flex flex-col space-y-3 text-body-2 2xl:text-3xl">
+            <div className="flex flex-col space-y-3 text-body-2 2xl:text-2xl">
               <button
                 onClick={handleCopy}
-                className="group relative flex w-fit items-center gap-2 cursor-pointer text-left"
+                className="group relative flex w-fit max-w-full items-center gap-2 cursor-pointer text-left"
                 aria-label="Copy email to clipboard"
               >
-                <span>{EMAIL}</span>
+                <span className="min-w-0 break-all">{EMAIL}</span>
                 <Icon
                   icon={copied ? "mdi:check-circle" : "mdi:content-copy"}
-                  className={copied ? "text-green-600" : "text-secondary-600"}
+                  className={`flex-shrink-0 ${copied ? "text-green-600" : "text-secondary-600"}`}
                 />
                 <span className="absolute -bottom-0 left-0 h-[0.12em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
                 {copied && (
