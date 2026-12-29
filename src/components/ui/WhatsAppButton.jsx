@@ -10,12 +10,12 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Wuni on WhatsApp (opens in a new tab)"
-      className="spring-press group fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.6),0_4px_12px_rgba(0,0,0,0.25)] md:bottom-8 md:right-8 2xl:h-16 2xl:w-16"
+      className="spring-press group fixed bottom-4 right-4 z-[45] flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.6),0_4px_12px_rgba(0,0,0,0.25)] md:bottom-8 md:right-8 2xl:h-16 2xl:w-16"
     >
       {/* Soft pulse ring */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30 [animation-duration:2.4s]"
+        className="absolute inset-0 hidden animate-ping md:block rounded-full bg-[#25D366] opacity-30 [animation-duration:2.4s]"
       />
       <svg
         aria-hidden="true"

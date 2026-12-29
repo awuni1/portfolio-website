@@ -40,6 +40,7 @@ export default function Hero() {
   const subtitleBottomRef = useRef(null);
   const card = useRef(null);
   const cardWrap = useRef(null);
+  const badge = useRef(null);
   const imgWrap = useRef(null);
   const [roleIdx, setRoleIdx] = useState(0);
   const [roleBottomIdx, setRoleBottomIdx] = useState(0);
@@ -56,6 +57,7 @@ export default function Hero() {
         { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.2, clearProps: "filter" },
         0.9
       )
+      .fromTo(badge.current, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, 0.5)
       .fromTo(scroll.current, { opacity: 0 }, { opacity: 1, duration: 1 }, 1.2);
 
     const loop = gsap.timeline({ repeat: -1 }).from(scrollLine.current, {
@@ -78,7 +80,8 @@ export default function Hero() {
       .to(rows.current[1], { xPercent: 12, ease: "none" }, 0)
       .to(rows.current[2], { xPercent: -18, ease: "none" }, 0)
       .fromTo(imgWrap.current, { scale: 1, opacity: 1 }, { scale: 0.86, opacity: 0.3, ease: "none" }, 0)
-      .fromTo(cardWrap.current, { yPercent: 0, opacity: 1 }, { yPercent: -120, opacity: 0, ease: "none" }, 0);
+      // No opacity here: fading a wrapper switches off the glass blur inside it.
+      .fromTo(cardWrap.current, { yPercent: 0 }, { yPercent: -40, ease: "none" }, 0);
     return () => {
       tl.scrollTrigger?.kill();
       tl.kill();
@@ -142,7 +145,7 @@ export default function Hero() {
     <section
       ref={section}
       id="hero"
-      className="hero relative flex min-h-[100svh] w-full select-none flex-col items-center justify-center overflow-hidden pb-40 pt-24 sm:h-[100svh] sm:pb-[150px] sm:pt-[110px]"
+      className="hero relative flex min-h-[100svh] w-full select-none flex-col items-center justify-center overflow-hidden pb-[150px] pt-[128px] sm:h-[100svh] sm:min-h-[480px] sm:pb-[150px] sm:pt-[160px]"
       aria-label="hero"
     >
       {/* Soft ambient light behind everything */}
@@ -154,6 +157,19 @@ export default function Hero() {
             "radial-gradient(ellipse 60% 50% at 50% 45%, rgba(255,255,255,0.9) 0%, rgba(250,250,249,0) 70%)",
         }}
       />
+
+      {/* Availability badge: clear glass over the top edge of the image */}
+      <a
+        ref={badge}
+        href="#contact"
+        className="glass badge-live absolute top-[80px] z-20 inline-flex h-11 items-center gap-2.5 rounded-full px-5 text-[0.9375rem] font-medium text-accent-400 opacity-0 sm:top-[104px] 2xl:top-[124px] 2xl:h-14 2xl:px-7 2xl:text-xl"
+      >
+        <span className="relative inline-flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-70" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+        </span>
+        Available for work
+      </a>
 
       <div className="relative z-10 flex w-full flex-col items-center hero-title font-general font-bold uppercase tracking-headings text-accent-300">
         <div ref={(el) => (rows.current[0] = el)} className="will-change-transform">
@@ -174,7 +190,7 @@ export default function Hero() {
             </p>
           </div>
         </div>
-        <div ref={(el) => (rows.current[2] = el)} className="hidden will-change-transform md:block">
+        <div ref={(el) => (rows.current[2] = el)} className="will-change-transform">
           <div className="title">
             <p aria-hidden="true" ref={(el) => (titles.current[2] = el)} className="translate-y-96 font-general font-bold tracking-headings">
               Hey, I&apos;m Wuni
@@ -184,10 +200,10 @@ export default function Hero() {
       </div>
 
       {/* Cycling role card: frosted glass */}
-      <div ref={cardWrap} className="absolute bottom-[13%] sm:bottom-[6%] left-0 right-0 z-20 flex w-full justify-center px-4 sm:px-0">
+      <div ref={cardWrap} className="absolute bottom-[80px] sm:bottom-[6%] left-0 right-0 z-20 flex w-full justify-center px-4 sm:px-0">
         <div
           ref={card}
-          className="min-w-[300px] rounded-2xl border border-white/70 bg-white/55 px-6 py-4 opacity-0 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_24px_60px_-20px_rgba(14,14,12,0.35),0_4px_14px_rgba(14,14,12,0.08)] backdrop-blur-2xl backdrop-saturate-150 sm:min-w-[340px]"
+          className="glass-frosted min-w-[300px] rounded-2xl px-6 py-4 opacity-0 sm:min-w-[340px]"
         >
           <div className="mb-2.5 flex items-center gap-3">
             <span className="relative inline-flex h-2 w-2 flex-shrink-0">
@@ -207,14 +223,14 @@ export default function Hero() {
         </div>
       </div>
 
-      <div ref={imgWrap} className="pointer-events-none absolute inset-0 flex items-center justify-center sm:pb-10 sm:pt-[90px]">
+      <div ref={imgWrap} className="pointer-events-none absolute inset-x-0 bottom-[112px] top-[102px] flex items-center justify-center sm:bottom-[64px] sm:top-[126px] 2xl:top-[152px]">
       <div
         ref={imgContainer}
-        className="mx-auto w-[82%] overflow-hidden rounded-2xl opacity-0 shadow-[0_40px_120px_-40px_rgba(14,14,12,0.25)] sm:w-[55%] will-change-transform"
+        className="mx-auto h-full w-[84%] overflow-hidden rounded-2xl opacity-0 shadow-[0_40px_120px_-40px_rgba(14,14,12,0.25)] sm:w-[55%] will-change-transform"
       >
         <img
           ref={img}
-          className="aspect-[11/16] h-auto max-h-[74svh] w-full rounded-2xl object-cover opacity-50 sm:aspect-[5/6] md:aspect-[7/7] lg:aspect-[11/9]"
+          className="h-full w-full rounded-2xl object-cover opacity-50"
           src={heroImg}
           alt=""
           fetchpriority="high"

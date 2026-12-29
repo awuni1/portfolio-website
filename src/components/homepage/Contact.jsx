@@ -137,20 +137,21 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="my-[10%] overflow-hidden pb-20"
+      className="my-[10%] overflow-hidden pb-10 md:pb-20"
       aria-label="contact me"
     >
       <Heading number="04" title="Contact" />
       <div
         ref={contactSection}
-        className="mt-10 flex flex-col gap-20 md:grid md:grid-cols-6 md:px-12"
+        className="mt-10 flex flex-col gap-14 md:grid md:grid-cols-6 md:px-12"
       >
         <div className="col-span-4">
           <h3
             ref={heading}
-            className="max-w-lg 2xl:max-w-3xl text-heading-3 2xl:text-7xl font-semibold leading-tight translate-y-10 opacity-0"
+            className="max-w-xl 2xl:max-w-4xl text-[clamp(1.5rem,7.6vw,2rem)] sm:text-heading-3 2xl:text-7xl font-semibold leading-tight translate-y-10 opacity-0"
           >
-            Have an awesome idea? Let&apos;s bring it to life.
+            <span className="block font-general">Have an awesome idea?</span>{" "}
+            <span className="block font-general">Let&apos;s bring it to life.</span>
           </h3>
           <p
             ref={body}
@@ -164,7 +165,6 @@ export default function Contact() {
           </p>
           <form
             onSubmit={handleSubmit}
-            autoComplete="off"
             className="mt-10 font-grotesk"
             noValidate
           >
@@ -172,6 +172,8 @@ export default function Contact() {
               <div className="relative z-0">
                 <input
                   type="text"
+                  autoComplete="name"
+                  autoCapitalize="words"
                   id="name"
                   name="name"
                   className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-0"
@@ -195,7 +197,9 @@ export default function Contact() {
               </div>
               <div className="relative z-0">
                 <input
-                  type="text"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   name="email"
                   id="email"
                   className="peer block w-full appearance-none border-0 border-b border-accent-100 bg-transparent px-0 py-2.5 focus:outline-none focus:ring-0"
@@ -278,7 +282,7 @@ export default function Contact() {
         </div>
         <div
           data-details
-          className="col-span-2 grid h-fit grid-cols-1 gap-x-4 gap-y-8 rounded-3xl border border-white/80 bg-white/55 p-7 text-accent-300 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_30px_70px_-35px_rgba(14,14,12,0.35)] backdrop-blur-2xl backdrop-saturate-150 sm:grid-cols-2 md:grid-cols-1 md:gap-y-10 2xl:p-12"
+          className="col-span-2 grid h-fit grid-cols-1 gap-x-4 gap-y-8 rounded-3xl border border-white/80 bg-white/[0.55] p-6 md:p-7 text-accent-300 shadow-[0_12px_30px_-22px_rgba(14,14,12,0.4)] md:shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_30px_70px_-35px_rgba(14,14,12,0.35)] backdrop-blur-2xl backdrop-saturate-150 sm:grid-cols-2 md:grid-cols-1 md:gap-y-10 2xl:p-12"
         >
           <div className="space-y-3 ">
             <h4 className="text-body-1 2xl:text-4xl font-semibold">
@@ -287,7 +291,7 @@ export default function Contact() {
             <div className="flex flex-col space-y-3 text-body-2 2xl:text-2xl">
               <button
                 onClick={handleCopy}
-                className="group relative flex w-fit max-w-full items-center gap-2 cursor-pointer text-left"
+                className="group relative flex min-h-[44px] w-fit max-w-full items-center gap-2 cursor-pointer text-left"
                 aria-label="Copy email to clipboard"
               >
                 <span className="min-w-0 break-all">{EMAIL}</span>
@@ -297,7 +301,7 @@ export default function Contact() {
                 />
                 <span className="absolute -bottom-0 left-0 h-[0.12em] w-0 rounded-full bg-secondary-600 duration-300 ease-in-out group-hover:w-full"></span>
                 {copied && (
-                  <span className="absolute -top-9 left-0 animate-fadeInUp rounded-full bg-accent-400/85 px-3 py-1.5 font-mono text-xs text-[#FAFAF9] shadow-lg backdrop-blur-md [animation-duration:300ms]">
+                  <span className="absolute -top-9 left-0 animate-fadeInUp rounded-full bg-accent-400/[0.85] px-3 py-1.5 font-mono text-xs text-[#FAFAF9] shadow-lg backdrop-blur-md [animation-duration:300ms]">
                     Copied!
                   </span>
                 )}
@@ -308,10 +312,10 @@ export default function Contact() {
             <h4 className="text-body-1 2xl:text-4xl font-semibold">
               My Digital Spaces
             </h4>
-            <div className="space-y-3 text-body-2 2xl:text-3xl">
+            <div className="text-body-2 2xl:text-3xl">
               <a
                 href="https://github.com/awuni1"
-                className="group flex items-center space-x-2"
+                className="group flex min-h-[44px] w-fit items-center space-x-2"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -323,7 +327,7 @@ export default function Contact() {
               </a>
               <a
                 href="https://linkedin.com/in/wuni-abdulai-2524052a7"
-                className="group group flex w-fit items-center space-x-2"
+                className="group flex min-h-[44px] w-fit items-center space-x-2"
                 target="_blank"
                 rel="noreferrer"
               >

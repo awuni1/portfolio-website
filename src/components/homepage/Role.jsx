@@ -24,7 +24,7 @@ export default function Role({ forwardedRef }) {
     const st = ScrollTrigger.create({
       trigger: inner.current,
       start: "center center",
-      end: () => "+=" + window.innerHeight * 1.2,
+      end: () => "+=" + window.innerHeight * (window.innerWidth < 768 ? 0.8 : 1.2),
       pin: true,
       scrub: 0.6,
       refreshPriority: 2,

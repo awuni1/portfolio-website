@@ -49,12 +49,12 @@ export default function ServiceUi({ title, description, items }) {
 
       <div
         ref={services}
-        className="select-none leading-[2.3rem] text-secondary-500 md:leading-[2.5rem] lg:leading-[3.4rem]"
+        className="flex select-none flex-wrap gap-x-4 leading-[2.3rem] md:block text-secondary-500 md:leading-[2.5rem] lg:leading-[3.4rem]"
       >
         {items.map((item, index) => (
           <p
             key={index}
-            className="w-fit font-general text-special font-extrabold opacity-0 transition-[color,transform] duration-500 ease-apple hover:translate-x-2 hover:text-accent-300 2xl:text-7xl"
+            className="w-fit font-general text-[1.625rem] md:text-special font-extrabold opacity-0 transition-[color,transform] duration-500 ease-apple hover:translate-x-2 hover:text-accent-300 2xl:text-7xl"
           >
             {item}
           </p>

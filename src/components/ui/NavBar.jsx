@@ -122,8 +122,16 @@ export default function NavBar({ sectionRefs }) {
         menuBtn.current?.focus();
       }
     };
+    // Tapping outside the menu closes it too.
+    const onTap = (e) => {
+      if (!navBar.current?.contains(e.target)) setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onTap);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onTap);
+    };
   }, [open]);
 
   return (
@@ -137,10 +145,10 @@ export default function NavBar({ sectionRefs }) {
         borderBottom: "1px solid rgba(14,14,12,0.08)",
       }}
       className={`fixed top-0 z-50 flex w-full -translate-y-full items-center justify-between px-5 transition-[padding,box-shadow] duration-500 ease-apple md:px-10 xl:px-20 2xl:px-28 ${
-        scrolled ? "py-2 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.25)]" : "py-4"
+        scrolled ? "py-1.5 md:py-2 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.25)]" : "py-2.5 md:py-4"
       }`}
     >
-      <a href="#hero" aria-label="Wuni, back to top" className="z-50">
+      <a href="#hero" aria-label="Wuni, back to top" className="z-50 flex min-h-[44px] items-center">
         <span className="font-general text-2xl font-extrabold uppercase tracking-tight 2xl:text-4xl">
           Wuni
         </span>
@@ -156,8 +164,8 @@ export default function NavBar({ sectionRefs }) {
 
         <a
           ref={cta}
-          className={`button group relative transition-[padding] duration-500 ease-apple hover:bg-transparent ${
-            scrolled ? "!py-2" : ""
+          className={`button group relative !px-5 !py-2.5 md:!px-8 md:!py-3 transition-[padding] duration-500 ease-apple hover:bg-transparent ${
+            scrolled ? "md:!py-2" : ""
           }`}
           href="#contact"
         >

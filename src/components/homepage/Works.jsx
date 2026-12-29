@@ -189,7 +189,7 @@ export default function Works({ forwardedRef }) {
           ref={segment}
           role="group"
           aria-label="Filter projects"
-          className="relative flex max-w-full overflow-x-auto rounded-full border border-secondary-600/30 bg-secondary-600/10 p-1 backdrop-blur-xl [scrollbar-width:none]"
+          className="relative flex w-full max-w-full sm:w-auto rounded-full border border-secondary-600/30 bg-secondary-600/10 p-1 backdrop-blur-xl"
         >
           <span
             ref={indicator}
@@ -202,7 +202,7 @@ export default function Works({ forwardedRef }) {
               <button
                 key={f}
                 onClick={() => setActive(f)}
-                className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 font-mono text-body-4 uppercase tracking-widest transition-colors duration-300 sm:px-5 2xl:text-2xl ${
+                className={`relative z-10 min-h-[44px] flex-auto whitespace-nowrap rounded-full px-2 py-2 font-mono text-[0.6875rem] uppercase tracking-wide sm:text-body-4 sm:tracking-widest transition-colors duration-300 sm:px-5 2xl:text-2xl ${
                   isActive ? "text-accent-400" : "text-secondary-500 hover:text-secondary-300"
                 }`}
                 aria-pressed={isActive}
@@ -214,7 +214,7 @@ export default function Works({ forwardedRef }) {
         </div>
       </div>
 
-      <div ref={grid} className="mt-12 grid grid-cols-1 gap-16 gap-y-10 md:grid-cols-12">
+      <div ref={grid} className="mt-12 grid grid-cols-1 gap-16 gap-y-14 md:gap-y-10 md:grid-cols-12">
         {visible.map((p) => (
           <div key={p.id} data-card className={p.layout}>
             <Projects {...p.props} />

@@ -5,7 +5,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="mx-5 mt-14 flex items-end justify-between border-t border-accent-300/10 py-6 text-body-4 md:mx-10 md:text-body-3 xl:mx-20 2xl:mx-28">
+    <footer className="mx-5 mt-6 md:mt-14 flex items-center justify-between border-t border-accent-300/10 pb-24 pt-5 md:pb-6 md:pt-6 text-body-4 md:mx-10 md:text-body-3 xl:mx-20 2xl:mx-28">
       <div className="flex flex-col justify-between gap-1 md:w-[62.5vw] md:flex-row lg:w-[57.5vw]">
         <div className="flex space-x-1">
           <span>&copy;</span>
@@ -18,7 +18,7 @@ export default function Footer() {
       </div>
       <button
         onClick={toTop}
-        className="spring-press group flex w-fit items-center gap-3 rounded-full border border-accent-300/15 bg-white/50 py-2 pl-4 pr-2 backdrop-blur-md transition-colors duration-300 hover:bg-accent-300 hover:text-[#FAFAF9] 2xl:text-body-1"
+        className="spring-press group flex w-fit items-center gap-3 whitespace-nowrap min-h-[44px] rounded-full border border-accent-300/[0.15] bg-white/50 py-2 pl-4 pr-2 backdrop-blur-md transition-colors duration-300 hover:bg-accent-300 hover:text-[#FAFAF9] 2xl:text-body-1"
       >
         <span className="font-extrabold uppercase">Back to top</span>
         <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-accent-300 text-[#FAFAF9] transition-colors duration-300 group-hover:bg-[#FAFAF9] group-hover:text-accent-300">

@@ -73,12 +73,12 @@ export default function Projects({ name, img, alt, type, link, year, tools, devi
 
   const overlay = hasLink && (
     <div
-      className={`pointer-events-none absolute inset-0 flex items-end justify-end p-4 duration-500 ease-apple sm:p-6 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+      className={`pointer-events-none absolute inset-0 flex items-end justify-end p-2.5 duration-500 ease-apple sm:p-6 group-hover:opacity-100 group-focus-visible:opacity-100 ${
         hasFinePointer ? "opacity-0" : "opacity-100"
       }`}
       style={{ background: "linear-gradient(to top, rgba(14,14,12,0.55) 0%, rgba(14,14,12,0) 50%)" }}
     >
-      <span className="rounded-full border border-white/30 bg-white/10 px-4 py-2 font-mono text-xs uppercase tracking-widest text-white backdrop-blur-md">
+      <span className="rounded-full border border-white/30 bg-black/50 sm:bg-white/10 px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-wider text-white sm:px-4 sm:py-2 sm:text-xs sm:tracking-widest backdrop-blur-md">
         View live ↗
       </span>
     </div>
@@ -127,7 +127,7 @@ export default function Projects({ name, img, alt, type, link, year, tools, devi
         )}
       </Card>
 
-      <div className="mt-6">
+      <div className="mt-5 md:mt-6">
         <div className="mb-3 flex flex-wrap gap-2">
           <p className="rounded-full border border-secondary-600 bg-transparent px-4 py-1 font-mono text-body-4 text-secondary-600 2xl:text-xl">
             {year}
@@ -135,7 +135,7 @@ export default function Projects({ name, img, alt, type, link, year, tools, devi
           {toolList.map((tool) => (
             <span
               key={tool}
-              className="flex items-center gap-1.5 rounded-full border border-secondary-600/60 bg-secondary-100 px-3 py-1 font-mono text-body-4 text-secondary-700 2xl:text-xl"
+              className="flex items-center gap-1.5 rounded-full border border-secondary-600/60 bg-transparent px-3 py-1 font-mono text-body-4 text-secondary-500 2xl:text-xl"
             >
               <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: colorFor(tool) }} />
               {tool}
